@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    container_name: web-starter-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app          # ホストのコード変更をコンテナに反映(ホットリロード用)
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  frontend:
+    build: ./frontend
+    container_name: web-starter-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app         # ホストのコード変更をコンテナに反映(ホットリロード用)
+      - /app/node_modules       # コンテナ内のnode_modulesをホスト側で上書きしないようにする
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
